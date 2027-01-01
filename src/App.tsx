@@ -1,6 +1,5 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Film, Gamepad2, Workflow } from 'lucide-react';
-import { LegendsArcadePanel } from './components/legends/LegendsArcadePanel';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { lazyWithRetry, retryDynamicImport } from './utils/lazyWithRetry';
 import {
@@ -122,7 +121,7 @@ function loadInitialForgeProject(): ForgeProject {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('en');
-  const [tab, setTab] = useState<WorkspaceTab>('legends');
+  const [tab, setTab] = useState<WorkspaceTab>('editor');
   const [wfHelpers, setWfHelpers] = useState<typeof import('./data/workflowCatalog') | null>(null);
   useEffect(() => {
     if (tab === 'editor' && !wfHelpers) {
@@ -835,7 +834,6 @@ export default function App() {
   const isAr = language === 'ar';
   const engineShortName = engine === 'unity' ? 'Unity' : engine === 'unreal' ? 'Unreal' : 'Rust';
   const navItems: { key: WorkspaceTab; label: string }[] = [
-    { key: 'legends', label: isAr ? 'زيلدا والأساطير' : 'Zelda & Legends' },
     { key: 'editor', label: isAr ? 'المحرر' : 'Editor' },
     { key: 'studio', label: isAr ? 'ستوديو الإنتاج' : 'Prod Studio' },
     { key: 'studio2d', label: isAr ? 'ستوديو 2D' : '2D Arcade' },
@@ -1586,8 +1584,6 @@ export default function App() {
         )}
 
         {tab === 'studio2d' && <Studio2dHubView language={language} />}
-
-        {tab === 'legends' && <LegendsArcadePanel language={language} />}
 
         {tab === 'studio25d' && <Studio25dHubView language={language} />}
 

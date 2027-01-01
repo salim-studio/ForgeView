@@ -4,7 +4,6 @@ export type GameEngine = 'rust' | 'unity' | 'unreal';
 
 export type WorkspaceTab =
   | 'editor'
-  | 'legends'
   | 'studio'
   | 'studio2d'
   | 'studio25d'
