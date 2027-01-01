@@ -1,0 +1,6 @@
+{
+  "name": "شرارة كرافت — استوديو ألعاب Rust",
+  "description": "استوديو تفاعلي لتصميم وتجربة ألعاب الطاولة السحرية المستوحاة من Flamecraft مع توليد وتصدير مشروع Rust/Bevy كامل جاهز للتشغيل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
